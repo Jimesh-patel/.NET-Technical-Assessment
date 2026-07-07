@@ -1,6 +1,125 @@
 @API_HostAddress = http://localhost:5016
+@authToken = {{login.response.body.value.accessToken}}
 
-GET {{API_HostAddress}}/weatherforecast/
+# ==========================================
+# 🔐 Authentication APIs
+# ==========================================
+
+### Register User
+POST {{API_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "email": "john@gmail.com",
+  "password": "Password@123",
+  "role": "User"
+}
+
+### Register Admin
+POST {{API_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "jane_admin",
+  "email": "jane@gmail.com",
+  "password": "Password@123",
+  "role": "Admin"
+}
+
+### Login
+# @name login
+POST {{API_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@gmail.com",
+  "password": "Password@123"
+}
+
+### Refresh Token
+POST {{API_HostAddress}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.value.refreshToken}}"
+}
+
+### Logout
+POST {{API_HostAddress}}/api/v1/auth/logout
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.value.refreshToken}}"
+}
+
+
+# ==========================================
+# 📦 Products APIs
+# ==========================================
+
+### Get All Products (Paginated)
+GET {{API_HostAddress}}/api/v1/products?page=1&pageSize=10
+Authorization: Bearer {{authToken}}
 Accept: application/json
 
-###
+### Get Product by ID
+GET {{API_HostAddress}}/api/v1/products/1
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+### Create Product (Admin Only)
+POST {{API_HostAddress}}/api/v1/products
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "productName": "Super Fancy Gadget"
+}
+
+### Update Product (Admin Only)
+PUT {{API_HostAddress}}/api/v1/products/11
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "productName": "Updated Gadget Name"
+}
+
+### Delete Product (Admin Only)
+DELETE {{API_HostAddress}}/api/v1/products/11
+Authorization: Bearer {{authToken}}
+
+
+# ==========================================
+# 🏷️ Items APIs (Nested under Products)
+# ==========================================
+
+### Get Items by Product
+GET {{API_HostAddress}}/api/v1/products/1/items
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+### Create Item (Admin Only)
+POST {{API_HostAddress}}/api/v1/products/1/items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "quantity": 100
+}
+
+### Update Item (Admin Only)
+PUT {{API_HostAddress}}/api/v1/products/1/items/21
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "quantity": 250
+}
+
+### Delete Item (Admin Only)
+DELETE {{API_HostAddress}}/api/v1/products/1/items/21
+Authorization: Bearer {{authToken}}
+

@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: technical-assessment-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Data Source=data/app.db
+      - JwtSettings__SecretKey=dnwdjcidjvwjdvwjencoewjdcoewjvowjvnwojnvorwnorwnforfkvnwrd
+      - JwtSettings__Issuer=TechnicalAssessment
+      - JwtSettings__Audience=TechnicalAssessmentUsers
+      - JwtSettings__AccessTokenExpirationMinutes=15
+      - JwtSettings__RefreshTokenExpirationDays=7
+    volumes:
+      - sqlite_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
